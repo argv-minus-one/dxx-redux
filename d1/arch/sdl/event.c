@@ -27,7 +27,7 @@ static int initialised=0;
 void event_poll()
 {
 	SDL_Event event;
-	int clean_uniframe=1;
+	int clean_uniframe=0;
 	window *wind = window_get_front();
 	int idle = 1;
 #if SDL_VERSION_ATLEAST(2, 0, 0)
@@ -69,6 +69,9 @@ void event_poll()
 					}
 				}
 				idle = 0;
+				d_event event;
+				event.type = EVENT_KEY_TEXT;
+				event_send((d_event *)&event);
 				break;
 #endif
 			case SDL_MOUSEBUTTONDOWN:
@@ -79,6 +82,17 @@ void event_poll()
 				idle = 0;
 				break;
 			case SDL_MOUSEMOTION:
+#ifdef WIN32
+				static int lastmove;
+				int cur = SDL_GetTicks();
+				if (!lastmove) lastmove = cur;
+				char buf[64];
+				snprintf(buf,sizeof(buf),"%d move\n", cur-lastmove);
+				extern void __stdcall OutputDebugStringA(const char *);
+				OutputDebugStringA(buf);
+				lastmove = cur;
+#endif
+
 				if (GameArg.CtlNoMouse)
 					break;
 				mouse_motion_handler((SDL_MouseMotionEvent *)&event);
