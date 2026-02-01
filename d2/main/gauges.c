@@ -1549,7 +1549,7 @@ void show_time()
 }
 #endif
 
-#define EXTRA_SHIP_SCORE	50000		//get new ship every this many points
+#define EXTRA_SHIP_SCORE	500000		//get new ship every this many points
 
 void add_points_to_score(int points)
 {
