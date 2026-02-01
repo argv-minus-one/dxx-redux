@@ -55,6 +55,7 @@ COPYRIGHT 1993-1999 PARALLAX SOFTWARE CORPORATION.  ALL RIGHTS RESERVED.
 
 fix Fuelcen_refill_speed = i2f(1);
 fix Fuelcen_give_amount = i2f(25);
+#define FUELCEN_GIVE_SHIELD_AMOUNT (i2f(3))
 fix Fuelcen_max_amount = i2f(100);
 
 // Every time a robot is created in the morphing code, it decreases capacity of the morpher
@@ -651,7 +652,7 @@ fix repaircen_give_shields(segment *segp, fix MaxAmountCanTake )
 
 	Assert( segp != NULL );
 	PlayerSegment = segp;
-	if ( (segp) && (seg2p->special==SEGMENT_IS_REPAIRCEN) ) {
+	if ( (segp) && ((seg2p->special==SEGMENT_IS_REPAIRCEN) || (segp->special==SEGMENT_IS_FUELCEN)) ) {
 		fix amount;
 //             detect_escort_goal_accomplished(-4);    //      UGLY! Hack! -4 means went through fuelcen.
 //             if (Station[segp->value].MaxCapacity<=0)        {
@@ -666,7 +667,7 @@ fix repaircen_give_shields(segment *segp, fix MaxAmountCanTake )
 			//gauge_message( "Shields restored!");
 			return 0;
 		}
-		amount = fixmul(FrameTime,Fuelcen_give_amount);
+		amount = fixmul(FrameTime,(seg2p->special==SEGMENT_IS_REPAIRCEN) ? Fuelcen_give_amount : FUELCEN_GIVE_SHIELD_AMOUNT);
 		if (amount > MaxAmountCanTake )
 			amount = MaxAmountCanTake;
 //        if (!(Game_mode & GM_MULTI))

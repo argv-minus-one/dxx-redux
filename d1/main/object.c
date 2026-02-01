@@ -1756,7 +1756,7 @@ void object_move_one( object * obj )
 	obj->last_pos = obj->pos;			// Save the current position
 
 	if ((obj->type==OBJ_PLAYER) && (Player_num==obj->id))	{
-		fix fuel;
+		fix fuel, shields;
 		fuel=fuelcen_give_fuel( &Segments[obj->segnum], i2f(100)-Players[Player_num].energy );
 		if (fuel > 0 )	{
 			Players[Player_num].energy += fuel;
@@ -1764,6 +1764,10 @@ void object_move_one( object * obj )
 			if (Game_mode & GM_MULTI)
 				multi_send_ship_status();
 		}
+
+		shields = fuelcen_give_shield( &Segments[obj->segnum], i2f(100)-Players[Player_num].shields );
+		if (shields > 0)
+			Players[Player_num].shields += shields;
 	}
 
 	if (obj->lifeleft != IMMORTAL_TIME) //if not immortal...

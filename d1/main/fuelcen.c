@@ -55,6 +55,7 @@ COPYRIGHT 1993-1998 PARALLAX SOFTWARE CORPORATION.  ALL RIGHTS RESERVED.
 
 fix Fuelcen_refill_speed = i2f(1);
 fix Fuelcen_give_amount = i2f(25);
+#define FUELCEN_GIVE_SHIELD_AMOUNT (i2f(3))
 fix Fuelcen_max_amount = i2f(100);
 
 // Every time a robot is created in the morphing code, it decreases capacity of the morpher
@@ -611,6 +612,46 @@ fix fuelcen_give_fuel(segment *segp, fix MaxAmountCanTake )
 		}
 
 		//HUD_init_message(HM_DEFAULT, "Fuelcen %d has %d/%d fuel", segp->value,f2i(Station[segp->value].Capacity),f2i(Station[segp->value].MaxCapacity) );
+		return amount;
+
+	} else {
+		return 0;
+	}
+}
+
+//-------------------------------------------------------------
+fix fuelcen_give_shield(segment *segp, fix MaxAmountCanTake )
+{
+	static fix64 last_play_time = 0;
+
+	Assert( segp != NULL );
+
+	PlayerSegment = segp;
+
+	if ( (segp) && (segp->special==SEGMENT_IS_FUELCEN) )	{
+		fix amount;
+
+		if (MaxAmountCanTake <= 0 )	{
+			return 0;
+		}
+
+		amount = fixmul(FrameTime,FUELCEN_GIVE_SHIELD_AMOUNT);
+
+		if (amount > MaxAmountCanTake )
+			amount = MaxAmountCanTake;
+
+
+		if (last_play_time + REFUEL_SOUND_DELAY < GameTime64 || last_play_time > GameTime64)
+		{
+			last_play_time = GameTime64;
+			digi_play_sample( SOUND_REFUEL_STATION_GIVING_FUEL, F1_0/2 );
+
+#ifdef NETWORK
+			if (Game_mode & GM_MULTI)
+				multi_send_play_sound(SOUND_REFUEL_STATION_GIVING_FUEL, F1_0/2);
+#endif
+		}
+
 		return amount;
 
 	} else {

@@ -70,6 +70,10 @@ extern object *create_morph_robot(segment *segp, vms_vector *object_pos, int obj
 // Can be from 0 to 100.
 fix fuelcen_give_fuel(segment *segp, fix MaxAmountCanTake );
 
+// Returns the amount of shield power this segment can give up.
+// Can be from 0 to 100.
+fix fuelcen_give_shield(segment *segp, fix MaxAmountCanTake );
+
 // Call once per frame.
 void fuelcen_update_all();
 
