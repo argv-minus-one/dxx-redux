@@ -1318,32 +1318,11 @@ void GameProcessFrame(void)
 	init_ai_frame();
 	do_final_boss_frame();
 
-	if ((Players[Player_num].flags & PLAYER_FLAGS_HEADLIGHT) && (Players[Player_num].flags & PLAYER_FLAGS_HEADLIGHT_ON)) {
-		static int turned_off=0;
-		Players[Player_num].energy -= (FrameTime*3/8);
-		if (Players[Player_num].energy < i2f(10)) {
-			if (!turned_off) {
-				Players[Player_num].flags &= ~PLAYER_FLAGS_HEADLIGHT_ON;
-				turned_off = 1;
-#ifdef NETWORK
-				if (Game_mode & GM_MULTI)
-					multi_send_flags(Player_num);
-#endif
-			}
-		}
-		else
-			turned_off = 0;
-
-		if (Players[Player_num].energy <= 0) {
-			Players[Player_num].energy = 0;
-			Players[Player_num].flags &= ~PLAYER_FLAGS_HEADLIGHT_ON;
-#ifdef NETWORK
-			if (Game_mode & GM_MULTI)
-				multi_send_flags(Player_num);
-#endif
-		}
-	}
-
+	// Pyro-GX: has enough stored energy to fire several dozen giant purple blobs of high-energy annihilation
+	// Also Pyro-GX: runs out of energy in about 4½ minutes if the headlight is turned on
+	// Ordinary lead-acid car battery: runs out of energy in several *hours* if a pair of *incandescent* headlights are turned on
+	//
+	// There used to be an energy drain if the headlight is turned on. Not only is this annoying gameplay-wise, it's also blatantly unrealistic, so I've removed it.
 
 #ifdef EDITOR
 	check_create_player_path();
