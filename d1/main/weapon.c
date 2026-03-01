@@ -884,9 +884,13 @@ int weapon_info_read_n(weapon_info *wi, int n, PHYSFS_file *fp, int file_version
 		wi[i].damage_radius = PHYSFSX_readFix(fp);
 		bitmap_index_read(&wi[i].picture, fp);
 
-		if (i == FLARE_ID && wi[i].energy_usage > 0) {
-			// Flares use very little energy, as in Descent 3.
-			wi[i].energy_usage = max(wi[i].energy_usage / 8, 1);
+		switch (i) {
+			case FLARE_ID:
+				if (wi[i].energy_usage == F1_0) {
+					// Flares use very little energy, as in Descent 3.
+					wi[i].energy_usage = fl2f(0.125f);
+				}
+				break;
 		}
 
 		/*

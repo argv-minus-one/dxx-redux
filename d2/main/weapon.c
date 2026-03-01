@@ -1609,13 +1609,21 @@ extern int weapon_info_read_n(weapon_info *wi, int n, PHYSFS_file *fp, int file_
 		else
 			wi[i].hires_picture.index = wi[i].picture.index;
 
-		if (i == FLARE_ID && wi[i].energy_usage > 0) {
-			// Flares use very little energy, as in Descent 3.
-			wi[i].energy_usage = max(wi[i].energy_usage / 8, 1);
-		}
-		else if (i == GAUSS_ID) {
-			wi[i].ammo_usage *= 5;
-			wi[i].fire_wait *= 2;
+		switch (i) {
+			case FLARE_ID:
+				if (wi[i].energy_usage == F1_0) {
+					// Flares use very little energy, as in Descent 3.
+					wi[i].energy_usage = fl2f(0.125f);
+				}
+				break;
+
+			case GAUSS_ID:
+				if (wi[i].ammo_usage == fl2f(0.000031f) && wi[i].fire_wait == fl2f(0.149994f)) {
+					// Nerf the Gauss Cannon.
+					wi[i].ammo_usage = fl2f(0.000155f);
+					wi[i].fire_wait = fl2f(0.3f);
+				}
+				break;
 		}
 
 		/*
