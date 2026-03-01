@@ -1624,6 +1624,17 @@ extern int weapon_info_read_n(weapon_info *wi, int n, PHYSFS_file *fp, int file_
 					wi[i].fire_wait = fl2f(0.3f);
 				}
 				break;
+
+			case FUSION_ID:
+				bool should_mod_fusion = 1;
+				for (int dl = 0; dl < NDL; dl++)
+					should_mod_fusion = should_mod_fusion && wi[i].strength[dl] == i2f(30);
+				if (should_mod_fusion) {
+					// Restore the Fusion Cannon's power to what it was in Descent 1. (In vanilla Descent 2 it's reduced by half.)
+					for (int dl = 0; dl < NDL; dl++)
+						wi[i].strength[dl] = i2f(60);
+				}
+				break;
 		}
 
 		/*
